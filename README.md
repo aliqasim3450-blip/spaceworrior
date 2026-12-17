@@ -1,8 +1,8 @@
 # Spaceworrior
 
-Spaceworrior is a 2D arcade shooter made with Python and Pygame. You control a spaceship, stop enemy ships, collect health packs, build streaks, and fight bosses as the difficulty increases.
+Spaceworrior is a 2D arcade shooter made with Python and Pygame. You control a spaceship, stop enemy ships, collect health packs, build streaks, and fight bosses as the difficulty increases.✈️🛩️
 
-This project was created by **Abdulla** while learning Python and Pygame game development. Building it helped me practice the game loop, keyboard input, classes, collision detection, lists, drawing shapes, and simple game mechanics.
+This project was created by **Abdulla** while learning Python and Pygame game development. Building it helped me practice the game loop, keyboard input, classes, collision detection, lists, drawing shapes, and simple game mechanics.😏
 
 ## Features
 
