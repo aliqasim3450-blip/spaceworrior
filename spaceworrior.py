@@ -3,6 +3,27 @@ import random
 import math
 
 pygame.init()
+pygame.mixer.init()
+#background music
+pygame.mixer.music.load("assets/sound/background.mp3")
+pygame.mixer.music.set_volume(0.45)
+pygame.mixer.music.play(-1)
+
+#game main assest sound like billet and enemy down
+
+
+shoot_sound = pygame.mixer.Sound("assets/sound/shoot.mp3")
+enemy_down_sound = pygame.mixer.Sound("assets/sound/enemy_down.mp3")
+
+shoot_sound.set_volume(0.20)
+enemy_down_sound.set_volume(0.20)
+
+health_pickup = pygame.mixer.Sound("assets/sound/health_pickup.mp3")
+plane_damage = pygame.mixer.Sound("assets/sound/plane_damage.mp3")
+
+health_pickup.set_volume(0.20)
+plane_damage.set_volume(0.20)
+
 
 # Window settings
 WIDTH = 800
@@ -502,6 +523,10 @@ def spawn_enemy():
 def fire_player_bullets():
     cx = player.rect.centerx
     top = player.rect.top
+
+    shoot_sound.play()
+
+
     if streak >= 10:
         player_bullets.append(Bullet(cx - 14, top + 15, 0, -10, GREEN, "laser", 1))
         player_bullets.append(Bullet(cx + 14, top + 15, 0, -10, GREEN, "laser", 1))
@@ -515,12 +540,20 @@ def player_hit(damage):
     streak = 0
     invincible_timer = 45
     hit_flash = 15
+
+    plane_damage.play()
+
     explosions.append(Explosion(player.rect.centerx, player.rect.centery, 12))
 
 
 def kill_enemy(enemy):
     global score, streak, best_streak, kills
     streak += 1
+
+
+    enemy_down_sound.play() 
+
+
     if streak > best_streak:
         best_streak = streak
     kills += 1
@@ -683,6 +716,7 @@ def update_game():
             health_packs.remove(pack)
         elif pack.rect.colliderect(player.rect):
             health = min(100, health + 20)
+            health_pickup.play()
             add_text(player.rect.centerx, player.rect.top, "+20 HP", GREEN)
             health_packs.remove(pack)
 
@@ -873,3 +907,5 @@ while running:
     pygame.display.flip()
  
 pygame.quit()
+
+                
